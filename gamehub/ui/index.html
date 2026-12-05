@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameHub</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="rail">
+  <div class="brand"><img src="icon.png" alt="" width="36" height="36"><span>GameHub</span></div>
+  <nav id="nav" aria-label="ניווט">
+    <span class="marker" id="marker" aria-hidden="true"></span>
+    <div id="views"></div>
+    <h2>החנויות שלי</h2>
+    <div id="sources"></div>
+  </nav>
+  <div class="foot"><button class="btn" id="openConnect">חיבורים</button><button class="btn" id="openSettings">הגדרות</button></div>
+</aside>
+
+<main id="main">
+  <section id="library" hidden>
+    <header class="bar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="q" type="search" placeholder="חיפוש משחק" aria-label="חיפוש משחק" autocomplete="off" spellcheck="false">
+      </label>
+      <select id="sort" aria-label="מיון">
+        <option value="recent">שוחקו לאחרונה</option>
+        <option value="title">לפי שם</option>
+        <option value="minutes">הכי הרבה שעות</option>
+        <option value="size">הכי גדולים</option>
+      </select>
+    </header>
+    <div id="resume"></div>
+    <div class="heading"><h1 id="title"></h1><span id="count"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+  <section id="downloads" hidden>
+    <div class="heading top"><h1>הורדות</h1><button class="btn" id="limitChip" data-view="settings"></button><div id="space"></div></div>
+    <div id="jobs"></div>
+    <p class="idle" id="idle" hidden>אין הורדות כרגע. בוחרים משחק, והוא מתחיל לרדת כאן.</p>
+    <div id="more"></div>
+  </section>
+
+  <section id="connect" hidden>
+    <header class="connect-head">
+      <div>
+        <h1>חיבורים</h1>
+        <p>מתחברים לחשבון ומורידים את המשחקים ישר לכאן. ל-Steam, Epic, GOG ו-Amazon לא צריך להתקין לאנצ'ר.</p>
+      </div>
+      <button class="btn primary" id="connectAll">לחבר את כל מה שמותקן</button>
+    </header>
+    <div class="ports" id="ports"></div>
+  </section>
+
+  <section id="settings" hidden>
+    <div class="heading top"><h1>הגדרות</h1></div>
+    <div class="sets">
+      <section class="set">
+        <h2>צבעים</h2>
+        <div class="themes">
+          <button class="theme" data-look="white"><span class="mini white"><i></i><b></b><b></b><b></b></span>לבן ניאון</button>
+          <button class="theme" data-look="glass"><span class="mini glass"><i></i><b></b><b></b><b></b></span>אפור זכוכית</button>
+        </div>
+      </section>
+      <section class="set">
+        <h2>מהירות הורדה מרבית</h2>
+        <output id="limitText" for="limit"></output>
+        <input id="limit" type="range" min="0" max="11" step="1" aria-label="מהירות הורדה מרבית">
+        <p>כשיורדים כמה משחקים יחד, המהירות מתחלקת ביניהם. בדף ההורדות בוחרים מי מקבל יותר.</p>
+      </section>
+      <section class="set">
+        <h2>איך להציג מהירות</h2>
+        <div id="unit"></div>
+        <p>אתרי בדיקת מהירות מציגים Mbps. כל 8 Mbps הם 1 MB/s.</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<div id="dock" hidden></div>
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+<dialog id="ask" aria-labelledby="askTitle"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="motion.js"></script>
+<script src="icons.js"></script>
+<script src="live.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

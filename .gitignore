@@ -1,0 +1,8 @@
+dist/
+build/
+__pycache__/
+*.pyc
+*.spec
+_live/
+# downloaded by get_tools.py from the official releases
+gamehub/tools/
